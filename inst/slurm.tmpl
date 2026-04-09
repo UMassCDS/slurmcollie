@@ -36,6 +36,9 @@ if (use_gpu) {
 <% if (!is.null(resources$constraint) && nzchar(resources$constraint)) { %>
 #SBATCH --constraint=<%= resources$constraint %>
 <% } %>
+<% if (!is.null(resources$exclude) && nzchar(resources$exclude)) { %>
+#SBATCH --exclude=<%= resources$exclude %>
+<% } %>
 <% } else { %>
 #SBATCH --partition=<%= if (!is.null(resources$partition.cpu)) resources$partition.cpu else 'cpu-preempt,cpu' %>
 <% } %>
