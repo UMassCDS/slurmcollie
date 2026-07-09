@@ -109,11 +109,13 @@ launch <- function(call, reps = 1, repname = 'rep', moreargs = list(), callerid 
       slu$jdb$bjobid[i] <- jobs$job.id                                        #    and add batchtools job ids to jobs database
       slu$jdb$registry[i] <- regid
       raw.id <- getJobTable(slu$jdb$bjobid[i])$batch.id                        #    Slurm job id -- Unity may prepend messages to sbatch output, so extract just the integer
-      m <- regexpr('\\d+', raw.id)
-      slu$jdb$sjobid[i] <- if(m != -1L) regmatches(raw.id, m) else {
-         warning('Could not extract Slurm job ID from batch.id: ', raw.id)
-         NA_character_
-      }
+      m <- regexpr('\\d+', raw.id)                                            #    vector: one entry per job when launching multiple reps at once
+      sjobid <- rep(NA_character_, length(raw.id))
+      ok <- m != -1L
+      sjobid[ok] <- regmatches(raw.id, m)                                     #    regmatches(regexpr) returns the matched integers for the ok entries, in order
+      if(any(!ok))
+         warning('Could not extract Slurm job ID from batch.id: ', paste(raw.id[!ok], collapse = ', '))
+      slu$jdb$sjobid[i] <- sjobid
       slu$jdb$status[i] <- 'queued'
       slu$jdb$done[i] <- FALSE
       slu$jdb$finish[i] <- finish
