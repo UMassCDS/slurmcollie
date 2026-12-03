@@ -11,7 +11,7 @@ log.file = fs::path_expand(log.file)
 
 #SBATCH --job-name=<%= job.name %>
 #SBATCH --output=<%= log.file %>
-#SBATCH --error=<%= log.file %>
+#SBATCH --error=/dev/null
 #SBATCH --time=<%= resources$walltime %>
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=<%= resources$ncpus %>
@@ -39,6 +39,9 @@ if (use_gpu) {
 <% if (!is.null(resources$exclude) && length(resources$exclude) > 0) { %>
 #SBATCH --exclude=<%= paste(resources$exclude, collapse = ',') %>
 <% } %>
+<% if (!is.null(resources$nodelist) && length(resources$nodelist) > 0) { %>
+#SBATCH --nodelist=<%= paste(resources$nodelist, collapse = ',') %>
+<% } %>
 <% } else { %>
 #SBATCH --partition=<%= if (!is.null(resources$partition.cpu)) resources$partition.cpu else 'cpu-preempt,cpu' %>
 <% } %>
@@ -60,4 +63,4 @@ echo "Node: $(hostname)"
 
 Rscript --no-restore --quiet --no-save \
     -e '.libPaths(c(file.path(path.expand("~"), "R", paste0(R.version$platform, "-library"), paste0(R.version$major, ".", sub("[.].*", "", R.version$minor), "-rocker")), .libPaths()))' \
-    -e 'batchtools::doJobCollection("<%= uri %>")'
+    -e 'batchtools::doJobCollection("<%= uri %>")' 2>&1
