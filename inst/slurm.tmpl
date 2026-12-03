@@ -1,6 +1,6 @@
 ## Slurm template for launching batch jobs from RStudio on Unity
-## Uses r-rocker-ml-verse/4.4.3_cuda12.8.1+apptainer for GPU and CPU jobs
-## 03 Mar 2026
+## Uses r-rocker-ml-verse/4.5.1_cuda12.8.1+apptainer for GPU and CPU jobs
+## 03 Dec 2026
 
 #!/bin/bash
 
@@ -50,7 +50,7 @@ if (use_gpu) {
 export DEBUGME=<%= Sys.getenv("DEBUGME") %>
 
 . /etc/profile.d/z00-lmod-profile.sh
-module load r-rocker-ml-verse/4.4.3_cuda12.8.1+apptainer
+module load r-rocker-ml-verse/4.5.1_cuda12.8.1+apptainer
 
 <% if (use_gpu) { %>
 echo "Node: $(hostname), GPU: $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || echo 'unknown')"
@@ -59,5 +59,5 @@ echo "Node: $(hostname)"
 <% } %>
 
 Rscript --no-restore --quiet --no-save \
-    -e '.libPaths(c(file.path(path.expand("~"), "R/x86_64-pc-linux-gnu-library/4.4-rocker"), .libPaths()))' \
+    -e '.libPaths(c(file.path(path.expand("~"), "R", paste0(R.version$platform, "-library"), paste0(R.version$major, ".", sub("[.].*", "", R.version$minor), "-rocker")), .libPaths()))' \
     -e 'batchtools::doJobCollection("<%= uri %>")'
