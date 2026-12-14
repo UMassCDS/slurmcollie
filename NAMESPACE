@@ -20,26 +20,30 @@ export(showlog)
 export(slu)
 export(sweep_jobs)
 import(stats)
-importFrom(batchtools,batchMap)
-importFrom(batchtools,getErrorMessages)
-importFrom(batchtools,getJobResources)
-importFrom(batchtools,getJobStatus)
-importFrom(batchtools,getJobTable)
-importFrom(batchtools,getLog)
-importFrom(batchtools,getStatus)
-importFrom(batchtools,loadRegistry)
-importFrom(batchtools,makeRegistry)
-importFrom(batchtools,runOSCommand)
-importFrom(batchtools,submitJobs)
+importFrom(batchtools,
+  batchMap,
+  getErrorMessages,
+  getJobResources,
+  getJobStatus,
+  getJobTable,
+  getLog,
+  getStatus,
+  loadRegistry,
+  makeRegistry,
+  runOSCommand,
+  submitJobs
+)
 importFrom(fs,fs_bytes)
 importFrom(hms,parse_hms)
-importFrom(lubridate,interval)
-importFrom(lubridate,minute)
-importFrom(lubridate,now)
-importFrom(lubridate,second)
-importFrom(lubridate,seconds_to_period)
-importFrom(lubridate,time_length)
-importFrom(lubridate,with_tz)
+importFrom(lubridate,
+  interval,
+  minute,
+  now,
+  second,
+  seconds_to_period,
+  time_length,
+  with_tz
+)
 importFrom(peakRAM,peakRAM)
 importFrom(stats,runif)
 importFrom(stringr,word)

@@ -159,6 +159,7 @@ launch <- function(call, reps = 1, repname = 'rep', moreargs = list(), callerid 
             if(trap)                                                          #          if trapping errors,
                err <- tryCatch({                                              #          trap any errors
                   do.call(call, c(r, moreargs))                               #             call the function with rep, jobid, and more args
+                  NULL                                                        #             success: no error (don't mistake the function's return value for one)
                },
                error = function(cond)                                         #          if there was an error
                   return(cond[[1]])                                           #             capture error message
